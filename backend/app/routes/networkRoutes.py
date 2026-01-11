@@ -25,16 +25,3 @@ async def get_mempool_info():
     except Exception as e:
         print(e)
         raise HTTPException(status_code=500, detail=str(e))
-
-
-@router.get("/bitcoin-prices-last-month")
-async def get_bitcoin_prices_last_month():
-    try:
-        prices = urllib.request.urlopen(
-            "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=eur&days=30"
-        ).read()
-
-        return JSONResponse(content=json.loads(prices))
-    except Exception as e:
-        print(e)
-        raise HTTPException(status_code=500, detail=str(e))
