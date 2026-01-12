@@ -74,8 +74,7 @@ export default function TransactionDetails() {
       <header className="flex items-start justify-between gap-4">
         <div>
           <h2 className="text-2xl font-semibold text-gray-900 dark:text-gray-100">
-            Transaction{" "}
-            <span className="font-mono text-sm">{/* keep readable */}</span>
+            Transaction
           </h2>
         </div>
       </header>
@@ -123,15 +122,6 @@ export default function TransactionDetails() {
               </div>
               <div className="mt-1 text-sm text-gray-900 dark:text-white">
                 {tx.time ? new Date(tx.time * 1000).toLocaleString() : "—"}
-              </div>
-            </div>
-
-            <div className="p-3 rounded-md bg-gray-50 dark:bg-gray-800/40">
-              <div className="text-xs text-gray-600 dark:text-gray-300">
-                Confirmations
-              </div>
-              <div className="mt-1 font-semibold text-gray-900 dark:text-white">
-                {tx.confirmations ?? "—"}
               </div>
             </div>
           </div>
@@ -215,12 +205,10 @@ export default function TransactionDetails() {
                   </div>
 
                   <div className="mt-1 text-xs text-gray-500 dark:text-gray-400 break-words">
-                    {output.scriptPubKey && output.scriptPubKey.address ? (
+                    {output.scriptPubKey && output.scriptPubKey.address && (
                       <span className="font-mono">
                         {output.scriptPubKey.address}
                       </span>
-                    ) : (
-                      <span className="italic">unparsed address / script</span>
                     )}
                   </div>
                 </div>

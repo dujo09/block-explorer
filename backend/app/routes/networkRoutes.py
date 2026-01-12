@@ -19,8 +19,6 @@ async def get_blockchain_info():
 async def get_mempool_info():
     try:
         mempool_info = await bitcoin_rpc_call("getmempoolinfo")
-        transactions_array = await bitcoin_rpc_call("getrawmempool")
-        mempool_info["transactions"] = transactions_array
         return mempool_info
     except Exception as e:
         print(e)
